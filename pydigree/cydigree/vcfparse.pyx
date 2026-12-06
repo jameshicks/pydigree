@@ -94,6 +94,9 @@ def vcf_allele_parser(datastr, formatstr):
             geno_tok = strsep(&token, subdelim)
             subtokidx += 1
 
+        if geno_tok == NULL:
+            raise ValueError("Can't find genotype field")
+
         if strlen(geno_tok) == 3:
             allele = <int8_t>geno_tok[0] - 48 # '0' is ascii/utf8 48
             if allele > 0:
